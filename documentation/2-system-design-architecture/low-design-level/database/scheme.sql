@@ -34,7 +34,7 @@ create table profiles(
     bio text,
     average_rating decimal(3,2) default 0.00,
     open_to_work boolean default true,
-    is_verificated boolean default false,
+    is_verificated boolean default false
 );
 create table document(
     document_code UUID primary key default gen_random_uuid(),
@@ -42,7 +42,7 @@ create table document(
     unique_code_document varchar(50) unique not null,
     image_document text[],
     status_document TStatusDocument default 'analysis',
-    created_at timestamp default CURRENT_TIMESTAMP,
+    created_at timestamp default CURRENT_TIMESTAMP
 );
 -- =================================================
 -- SERVICES 
@@ -51,7 +51,7 @@ create table category(
     category_code UUID primary key default gen_random_uuid(),
     category_name varchar(100),
     category_descriptioin text
-);
+); 
 create table service(
     service_code UUID primary key default gen_random_uuid(),
     client_code UUID references users(user_code),
@@ -76,15 +76,15 @@ create table closed_agreement(
     code_client UUID references users(user_code) not null,
     code_profissional UUID references users(user_code) not null,
     code_service UUID references service(service_code),
-    proposal_code UUID references proposal(proposal_code);
-    created_at timestamp default current_timestamp,
+    proposal_code UUID references proposal(proposal_code),
+    created_at timestamp default current_timestamp
 );
 create table chat(
     chat_code UUID primary key default gen_random_uuid(),
     client_code UUID references users(user_code) not null,
     profissional_code UUID references users(user_code) not null,
     created_at timestamp default now(),
-    unique(client_code, profissiona_code)
+    unique(client_code, profissional_code)
 );
 create table messages(
     message_code UUID primary key default gen_random_uuid(),
@@ -99,7 +99,7 @@ create table wallet(
     wallet_code UUID primary key default gen_random_uuid(),
     user_code UUID unique references users(user_code),
     balance decimal(12,2) default 0.00,
-    is_active boolean default true,
+    is_active boolean default true
 
 );
 create table transactions(
@@ -107,7 +107,7 @@ create table transactions(
     closed_agreement_code UUID references closed_agreement(closed_agreement_code),
     sender_code UUID references users(user_code),
     receiver_code UUID references users(user_code),
-    status_transactions TStatusTransaction default 'pending',
+    status_transactions TStatusTransaction default 'Pending',
     amount decimal(12,2) not null,
     platform_fee decimal(12,2) default 0.00,
     created_at timestamp default current_timestamp
@@ -116,7 +116,7 @@ create table evaluation(
     evaluation_code UUID primary key default gen_random_uuid(),
     client_code UUID references users(user_code),
     profissional_code UUID references users(user_code),
-    service_code UUID references services(service_code),
+    service_code UUID references service(service_code),
     comment text,
     stars int check(stars<6 and stars>0),
     created_at timestamp default CURRENT_TIMESTAMP
@@ -157,6 +157,12 @@ create table notification(
     notification_code UUID primary key default gen_random_uuid(),
     notification_message text,
     notification_type TNotificationType,
-    code_user UUID references users(user_code) not null,
+    code_user UUID references users(user_code) not null
 
 );
+
+create index idx_email_user on users(user_email);
+create index idx_phone_user on users(user_phone);
+create index idx_category_name on category(category_name);
+create index idx_service_title on service(service_title);
+create index idx_status_transactions on transactions(status_transactions);
