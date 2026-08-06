@@ -9,3 +9,4 @@
 |  File Storage | S3   |  armazenamento de arquivos(imagens, documentos) |
 |  Monitoramento | Prometheus & Grafana   |  Monitoramento de Metricas |
 |  TESTES | Jest & Supertest   |  Testes Unitarios, de Integração e End-to-End |
+| Real Time |  nestjs/Websocket | Comunicação  real time (message chamada e video chamada)
