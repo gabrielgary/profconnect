@@ -1,5 +1,8 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateUserDto } from './create-user.dto';
-import { Exclude } from 'class-transformer';
+import { Exclude, Expose } from 'class-transformer';
 @Exclude()
-export class UpdateUserDto extends PartialType(CreateUserDto) {}
+export class UpdateUserDto {
+  @Expose()
+  user_email?: string | undefined;
+  @Expose()
+  user_name?: string | undefined;
+}
