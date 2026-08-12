@@ -1,6 +1,6 @@
-export interface IPagination<SortByType, OrderByType> {
+export interface IPagination {
   limit?: number;
-  sortby?: SortByType;
+  sortby?: string;
   offset?: number;
-  orderBy?: OrderByType;
+  orderBy?: 'ASC' | 'DESC';
 }

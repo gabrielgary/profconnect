@@ -1,10 +1,6 @@
 import { IPagination } from './IPagination';
 
-export interface IPaginationResponse<
-  DataType,
-  SortByType,
-  OrderByType,
-> extends Required<IPagination<SortByType, OrderByType>> {
+export interface IPaginationResponse<DataType> extends Required<IPagination> {
   data: DataType;
   total: number;
 }

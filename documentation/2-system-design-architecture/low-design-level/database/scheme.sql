@@ -26,7 +26,6 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
--- 956-59-17-07
 create table profiles(
     profile_code UUID primary key default gen_random_uuid(),
     user_code UUID unique references users(user_code),
@@ -77,6 +76,7 @@ create table closed_agreement(
     code_profissional UUID references users(user_code) not null,
     code_service UUID references service(service_code),
     proposal_code UUID references proposal(proposal_code),
+    unique(code_service code_profissional)
     created_at timestamp default current_timestamp
 );
 create table chat(
